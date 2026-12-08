@@ -1,0 +1,154 @@
+/* ---------- iPhone / узкие экраны ---------- */
+@media (max-width:760px){
+  .m-only{display:block}
+  .d-only{display:none!important}
+  .screen{padding:calc(var(--sat) + 8px) calc(var(--sar) + 10px) calc(var(--sab) + 10px) calc(var(--sal) + 10px)}
+  .glass{border-radius:24px}
+  /* вход */
+  .login-card{gap:12px;padding:20px 12px;min-height:100%}
+  .clock .time{font-size:22px}.clock .date,.clock .wd{font-size:18px}
+  .profiles{gap:16px}
+  .profile{font-size:16px;gap:6px;min-width:80px}
+  .profile .tilebox{width:80px;height:80px}
+  .pad{grid-template-columns:repeat(3,72px);gap:12px 22px}
+  .key{width:72px;height:72px}
+  /* топбар */
+  .topbar{padding:8px 6px 4px;gap:2px}
+  .tb-user{min-width:48px;min-height:56px}
+  .tb-user .nm-txt{display:none}
+  .tb-nav{flex:1;justify-content:space-between;margin:0;gap:0}
+  .tb-item{min-width:0;flex:1;font-size:10px;min-height:56px;gap:3px}
+  .tb-ic{width:38px;height:38px}
+  .badge{right:calc(50% - 26px)}
+  .badge.ok{right:calc(50% - 20px)}
+  /* касса */
+  .pos{display:block;padding-bottom:calc(var(--sab) + 92px)}
+  .pos-main{height:100%}
+  .pos-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:4px 10px 10px;gap:10px}
+  .cats{flex-direction:row;flex-wrap:wrap;overflow:visible;gap:6px;padding:2px}
+  .cat{flex:1 1 auto;min-height:44px;padding:0 12px;font-size:14px;text-align:center;border-radius:22px}
+  .prods{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tile{aspect-ratio:auto;min-height:132px}
+  .receipt{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:86dvh;border-radius:28px 28px 0 0;
+    background:rgba(246,247,243,.96);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    padding:6px calc(var(--sar) + 14px) calc(var(--sab) + 14px) calc(var(--sal) + 14px);visibility:hidden}
+  .sheet-open .receipt{transform:none;visibility:visible}
+  .grabber{display:flex;justify-content:center}
+  .grabber button{width:100%;height:36px;display:grid;place-items:center;color:var(--muted)}
+  .grabber svg{width:24px;height:24px}
+  .rc-list{min-height:120px}
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(40,50,40,.3);z-index:29}
+  .sheet-open .sheet-backdrop{display:block}
+  .sheet-bar{display:flex;align-items:center;gap:10px;position:fixed;z-index:20;left:calc(var(--sal) + 10px);right:calc(var(--sar) + 10px);bottom:calc(var(--sab) + 10px);
+    padding:8px;border-radius:22px;background:rgba(250,251,248,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid #fff;box-shadow:0 12px 30px rgba(60,70,55,.22)}
+  .sb-sum{flex:1;min-height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;min-width:0}
+  .sb-sum .sb-cnt{font-size:13px;color:var(--ink2);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-sum b{font-size:19px}
+  .sb-sum svg{width:20px;height:20px;color:var(--muted)}
+  .sheet-bar .btn{min-height:56px}
+  #toast{bottom:auto;top:calc(var(--sat) + 12px);transform:translate(-50%,-16px)}
+  /* панели */
+  .panel{padding:12px 12px 14px}
+  .panel-head{gap:6px}
+  .back{padding:0 12px 0 6px;font-size:14px}
+  .ph-title{font-size:14px;text-align:left}
+  .ph-act{gap:6px}
+  .shift-grid{grid-template-columns:minmax(0,1fr);gap:16px;overflow:auto;padding:4px 2px}
+  .shift-main{order:-1;overflow:visible;justify-content:flex-start;padding-top:10px}
+  .side-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .side-btn{font-size:14px;min-height:52px;padding:0 12px;line-height:1.2}
+  .cash-big{font-size:38px}
+  .rev{font-size:34px}
+  .split3{gap:8px}
+  .split{padding:10px 6px}
+  .split b{font-size:14px}
+  .split span{font-size:12px}
+  .stock-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .stock-menu.side-btns{display:grid;grid-template-columns:1fr 1fr}
+  .stock-grid:has(.stock-menu:not(.d-only)){grid-template-rows:auto minmax(0,1fr)}
+  .docs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+  .doc-ic{width:72px;height:72px}
+  .methods4{gap:14px;display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+  .form-card{padding:18px;margin:4px 0}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .items-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;overflow:auto;align-content:start}
+  .items-grid .box-p{overflow:visible}
+  .items-side{padding:6px}
+  .items-side .coll-btn{min-height:44px}
+  .items-foot{padding:10px 10px 10px 16px}
+  .items-foot .tt{font-size:15px}
+  .items-foot .tt b.big{font-size:19px}
+  .supply .items-foot .btn{flex:1}
+  .req-row{grid-template-columns:1fr 1fr}
+  .req-row .f-sup{grid-column:1/-1}
+  /* таблицы → карточки */
+  .tbl,.tbl tbody{display:block}
+  .tbl thead{display:none}
+  .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.62);margin-bottom:8px}
+  .tbl tr.has{background:rgba(207,222,201,.6)}
+  .tbl td{display:block;padding:0;background:none!important;border-radius:0!important}
+  .tbl .c-unit,.tbl .c-vat,.tbl .c-price.d-price{display:none}
+  .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .it-tbl .c-name{grid-column:1;grid-row:1}
+  .it-tbl .c-sum{grid-column:2;grid-row:1;text-align:right;font-weight:600}
+  .it-tbl .c-qty{grid-column:1/-1;grid-row:2}
+  .doc-tbl .c-name{grid-column:1;grid-row:1}
+  .doc-tbl .c-del{grid-column:2;grid-row:1}
+  .doc-tbl .c-qty{grid-column:1;grid-row:2}
+  .doc-tbl .c-price{grid-column:2;grid-row:2}
+  .doc-tbl .c-sum{grid-column:1;grid-row:3}
+  .doc-tbl .c-share{grid-column:2;grid-row:3;text-align:right}
+  .doc-tbl .c-total{grid-column:1/-1;grid-row:4;font-weight:700;font-size:16px;border-top:1px solid rgba(255,255,255,.9)!important;padding-top:6px}
+  .tbl .num{text-align:left}
+  .doc-tbl .c-share.num{text-align:right}
+  .tbl-wrap{overflow:visible;flex:none}
+  .supply.doc{overflow:auto;height:100%}
+  .doc-total{font-size:18px}.doc-total b{font-size:28px}
+  .doc-foot .btn{flex:1}
+  /* оплата */
+  .pay-scroll{padding:4px 12px 16px}
+  .pay-grid{grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+  .pay-right{order:-1;padding:16px}
+  .sum-big{font-size:34px}
+  .methods3{gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .pm{width:auto;font-size:13px}
+  .pm-ic{width:88px;height:88px;border-radius:22px}
+  .pm-ic svg{width:36px;height:36px}
+  .pay-left{gap:16px}
+  .toggles{width:100%}
+  .tgl{flex:1;justify-content:center;font-size:14px;padding:0 10px}
+  /* модалки → шторки */
+  .overlay{align-items:flex-end;padding:calc(var(--sat) + 10px) 0 0}
+  .modal{width:100%;border-radius:28px 28px 0 0;padding:20px calc(var(--sar) + 18px) calc(var(--sab) + 18px) calc(var(--sal) + 18px);max-height:100%}
+  .modal.editor{padding:16px calc(var(--sar) + 14px) calc(var(--sab) + 14px) calc(var(--sal) + 14px)}
+  .ed-top{margin:10px 0;gap:14px}
+  .ed-photo{width:84px;height:84px}.ed-photo svg{width:66px;height:66px}
+  .ed-body{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ed-nums{flex-direction:row;flex-wrap:wrap}
+  .ed-params{display:grid;grid-template-columns:1fr 1fr}
+  .ed-opts{min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}
+  .opt{min-height:56px;font-size:14px;padding:0 4px}
+  .opts-empty{padding:16px 6px}
+  .ed-foot{position:sticky;bottom:calc(-1 * (var(--sab) + 14px));background:rgba(249,250,246,.97);padding:10px 0 calc(var(--sab) + 4px);margin-bottom:calc(-1 * (var(--sab) + 4px))}
+  .ed-foot .ok{min-width:120px}
+}
+@media (max-width:380px){
+  .pad{grid-template-columns:repeat(3,66px);gap:10px 18px}
+  .key{width:66px;height:66px}
+  .profile .tilebox{width:72px;height:72px}
+  .docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .pos{grid-template-columns:minmax(0,1fr) 300px}
+  .pos-body{grid-template-columns:160px minmax(0,1fr)}
+  .tb-item{min-width:64px}
+  .shift-grid{grid-template-columns:220px minmax(0,1fr)}
+  .stock-grid{grid-template-columns:200px minmax(0,1fr)}
+  .items-grid{grid-template-columns:220px minmax(0,1fr)}
+  .req-row{grid-template-columns:1.6fr 1fr 1.2fr 1.3fr 1fr}
+  .tbl{font-size:13px}
+  .tbl th,.tbl td{padding-left:5px;padding-right:5px}
+  .money-in .inp{width:80px}
+  .doc-tbl .stp button{width:44px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

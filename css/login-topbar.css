@@ -1,0 +1,46 @@
+/* ---------- экраны ---------- */
+#app{position:relative;z-index:1;height:100%}
+.screen{position:relative;height:100vh;height:100dvh;
+  padding:max(18px,calc(var(--sat) + 10px)) max(18px,calc(var(--sar) + 10px)) max(18px,calc(var(--sab) + 10px)) max(18px,calc(var(--sal) + 10px))}
+
+/* ---------- вход ---------- */
+.login{display:flex;align-items:center;justify-content:center;overflow-y:auto}
+.login-card{width:min(1080px,100%);min-height:min(700px,100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px 20px;margin:auto}
+.clock{text-align:center;line-height:1.25}
+.clock .time{font-size:26px;font-weight:700;letter-spacing:.3px}
+.clock .date,.clock .wd{font-size:22px;color:var(--sage)}
+.profiles{display:flex;gap:30px;margin-top:6px}
+.profile{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--sage);font-size:20px;min-width:88px}
+.profile .tilebox{width:88px;height:88px;border-radius:18px;display:grid;place-items:center;transition:transform .15s}
+.profile.sel .tilebox{background:linear-gradient(180deg,#e3ecdf,#cfdcca);box-shadow:0 0 0 3px rgba(92,122,90,.45),0 7px 16px rgba(70,85,65,.14)}
+.profile.sel .pname{color:var(--sage-d);font-weight:600}
+.ava-c{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#c3d2be,#a8bca3);display:grid;place-items:center;color:#3c4a3a;flex:none}
+.ava-c svg{width:36px;height:36px}
+.ava-c.sm{width:36px;height:36px}.ava-c.sm svg{width:24px;height:24px}
+.dots{display:flex;gap:14px;height:16px;align-items:center}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.6px solid var(--sage)}
+.dots i.f{background:var(--sage-d);border-color:var(--sage-d)}
+.pin-msg{min-height:20px;font-size:14px;color:var(--ink2);text-align:center}
+.pin-msg.err{color:var(--red)}
+.pad{display:grid;grid-template-columns:repeat(3,68px);gap:16px 26px}
+.key{width:68px;height:68px;border-radius:50%;font-size:26px;font-weight:400;color:var(--ink);display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 30%,#fdfdfb,#e6e9e2 72%);
+  box-shadow:0 8px 16px rgba(70,85,65,.18),inset 0 -3px 6px rgba(0,0,0,.05),inset 0 2px 2px #fff}
+.key:active{transform:scale(.94);background:radial-gradient(circle at 50% 30%,#eef3ea,#d3dfcf 72%);color:var(--sage-d)}
+.key svg{width:28px;height:28px}
+.key.fn{background:none;box-shadow:none;color:var(--ink2)}
+.hint{font-size:14px;color:var(--ink2);background:rgba(255,255,255,.6);padding:8px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.9)}
+.login-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.shake{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- верхняя панель ---------- */
+.topbar{display:flex;align-items:center;gap:10px;padding:10px 14px 6px}
+.tb-user{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;min-height:60px;font-size:12px;color:var(--ink2);border-radius:14px}
+.tb-nav{display:flex;gap:4px;align-items:center;margin-left:auto;margin-right:auto}
+.tb-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:60px;gap:4px;font-size:12px;color:var(--ink2);border-radius:14px}
+.tb-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--ink)}
+.tb-ic svg{width:22px;height:22px}
+.tb-item.on .tb-ic{background:linear-gradient(180deg,#e3ecdf,#cfdcca);color:var(--sage-d)}
+.tb-item:active .tb-ic{transform:scale(.95)}
+

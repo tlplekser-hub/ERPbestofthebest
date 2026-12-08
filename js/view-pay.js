@@ -35,7 +35,7 @@ function vPaid(x){
     <div class="c"><b>КОФЕЙНЯ</b><br>Кассовый чек · Приход</div><hr>
     <div class="r"><span>Заказ № ${x.no}</span><span>${dt.toLocaleDateString('ru-RU')} ${dt.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span></div>
     <div>Кассир: ${esc(x.cashier)}</div><hr>
-    ${x.lines.map(l=>`<div class="r"><span>${esc(l.name)}${Object.keys(l.params||{}).length?` (${esc(drinkDesc(l.params))})`:''}</span><span>${kopToInput(l.price)},00</span></div>`).join('')}
+    ${x.lines.map(l=>`<div class="r"><span>${esc(l.name)}${Object.keys(l.params||{}).length?` (${esc(drinkDesc(l.params))})`:''}</span><span>${rub(l.price)}</span></div>`).join('')}
     <hr><div class="r"><b>ИТОГО</b><b>${rub(x.total)}</b></div>
     <div class="r"><span>${x.method==='cash'?'Наличными':x.method==='card'?'Безналичными (карта)':'СБП'}</span><span>${rub(x.method==='cash'?x.received:x.total)}</span></div>
     ${x.method==='cash'?`<div class="r"><span>Сдача</span><span>${rub(x.change)}</span></div>`:''}
@@ -50,4 +50,3 @@ function vPaid(x){
     <div class="row"><button class="btn ghost" data-a="goShift">Смена и выручка</button><button class="btn primary big" data-a="newOrder">Новый заказ</button></div>
   </div>`;
 }
-

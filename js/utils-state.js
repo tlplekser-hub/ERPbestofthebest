@@ -4,18 +4,20 @@
    ========================================================= */
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grp = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB);
-function rub(k){ const neg=k<0; k=Math.abs(k); const r=Math.floor(k/100), c=k%100; return (neg?'−':'')+grp(r)+(c?','+String(c).padStart(2,'0'):'')+NB+'₽'; }
-function rubKop(k){ const r=Math.floor(k/100), c=k%100; return `${grp(r)}${NB}руб.${NB}${String(c).padStart(2,'0')}${NB}коп.`; }
+// Единый формат денег везде: 1234.00 (рубли.копейки, без пробелов и знака валюты). k — целые копейки.
+function fmtMoney(k){ const neg=k<0; k=Math.abs(Math.round(k)); const r=Math.floor(k/100), c=k%100; return (neg?'−':'')+r+'.'+String(c).padStart(2,'0'); }
+function rub(k){ return fmtMoney(k); }
+function rubKop(k){ return fmtMoney(k); }
+function rubWords(k){ return fmtMoney(k); }
 function plural(n,one,few,many){ n=Math.abs(n)%100; const n1=n%10; if(n>10&&n<20) return many; if(n1>1&&n1<5) return few; if(n1===1) return one; return many; }
-function rubWords(k){ const r=Math.floor(k/100), c=k%100; return `${grp(r)} ${plural(r,'рубль','рубля','рублей')}`+(c?` ${String(c).padStart(2,'0')} коп.`:''); }
 // "300", "300,5", "1 200.50" → копейки (целое) или null
 function parseRub(str){
-  str = String(str==null?'':str).trim().replace(/[\s ₽]/g,'').replace(',', '.');
+  str = String(str==null?'':str).trim().replace(/[\s\u00a0₽]/g,'').replace(',', '.');
   if (!/^\d{1,9}(\.\d{0,2})?$/.test(str)) return null;
   const [a,b=''] = str.split('.');
   return parseInt(a,10)*100 + parseInt((b+'00').slice(0,2),10);
 }
-function kopToInput(k){ const r=Math.floor(k/100), c=k%100; return c? `${r},${String(c).padStart(2,'0')}` : String(r); }
+function kopToInput(k){ return fmtMoney(k); }
 function fmtDate(iso, short){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}.${m}.${short?y.slice(2):y}`; }
 function todayISO(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 const shortSup = s => String(s).trim().replace(/\s+[А-ЯЁA-Z]\.\s?[А-ЯЁA-Z]\.?$/,'');
@@ -35,8 +37,14 @@ function initialState(){
     draft:null, stockView:'home', viewDoc:null, pay:null
   };
 }
+// При каждом открытии страницы: экран входа, смена закрыта, чек пуст.
+// Склад (документы поставок и черновик) сохраняется между запусками.
+function freshSession(s){
+  const f = initialState();
+  return {...s, user:null, screen:'login', shift:f.shift, orderNo:f.orderNo, cart:[], pay:null};
+}
 function load(){
-  try { const s = JSON.parse(localStorage.getItem(LS_KEY)||'null'); if (s && s.v===1) return s; } catch(e){}
+  try { const s = JSON.parse(localStorage.getItem(LS_KEY)||'null'); if (s && s.v===1) return freshSession(s); } catch(e){}
   return initialState();
 }
 function save(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){} }
@@ -83,4 +91,3 @@ function delivNote(c){
 }
 const docLabel = d => `${shortSup(d.supplier)} ${d.no} от ${fmtDate(d.date,true)}`;
 const docTitle = d => `Поступление ТН № ${d.no} от ${fmtDate(d.date)} ${d.supplier}`;
-

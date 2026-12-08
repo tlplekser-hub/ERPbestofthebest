@@ -10,7 +10,7 @@ function vShift(){
   let main;
   if (!sh.open){
     main = `<div class="clock"><div class="time" data-t="time"></div><div class="date" data-t="date"></div><div class="wd" data-t="wd"></div></div>
-      <div style="margin-top:14px"><div class="cash-big">${grp(Math.floor(sh.cash/100))}<small>${NB}руб.</small> ${String(sh.cash%100).padStart(2,'0')}<small>${NB}коп.</small></div><div class="muted">наличных в кассе</div></div>
+      <div style="margin-top:14px"><div class="cash-big">${rub(sh.cash)}</div><div class="muted">наличных в кассе</div></div>
       <div style="height:10px"></div>
       ${vSwipe('открыть смену','openShiftAsk')}
       <div class="note">Проведите кнопку вправо, чтобы открыть смену</div>`;
@@ -41,4 +41,3 @@ function vShift(){
     <div class="shift-grid"><div class="side-btns">${side}</div><div class="shift-main">${main}</div></div>
   </section></div>`;
 }
-

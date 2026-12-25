@@ -48,7 +48,6 @@ function vLogin(){
   const pin = cur ? `<div class="lg-pin">
       <div class="dots ${ui.shake?'shake':''}" aria-label="Введено цифр: ${ui.pin.length} из 4">${dots}</div>
       <div class="pad">${keys}</div>
-      <p class="lg-pin-hint">Демо-PIN: 1111</p>
     </div>` : '';
   const passes = USERS.map(u=>{
     const on = ui.pinUser===u.id;
@@ -62,6 +61,7 @@ function vLogin(){
     <main class="lg-stage">
       <p class="pin-msg ${ui.pinErr?'err':''}" role="alert">${esc(ui.pinMsg || (cur?'Введите PIN':'Выберите профиль'))}</p>
       <div class="lg-passes" role="radiogroup" aria-label="Профиль">${passes}</div>
+      <p class="lg-demo">Демо-доступ · Демо-PIN для всех: <b>1111</b></p>
     </main>
     <button class="link lg-foot" data-a="askReset">Сбросить демо</button>
   </div>`;

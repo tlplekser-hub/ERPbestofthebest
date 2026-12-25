@@ -29,11 +29,11 @@
   transition:flex-grow .35s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
 .login .lg-pass.open{flex-grow:2.1;background:rgba(255,255,255,.58);box-shadow:0 30px 70px rgba(70,85,65,.16),inset 0 1px 0 #fff,0 0 0 1px rgba(92,122,90,.22)}
 
-/* головa пропуска: аватар и имя */
+/* голова пропуска: аватар и имя */
 .login .lg-head{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.2vh,12px);color:var(--sage);font-size:clamp(16px,1.5vw,19px);min-height:44px;border-radius:var(--r-md)}
 .login .lg-head .tilebox{width:clamp(72px,7.4vw,92px);height:clamp(72px,7.4vw,92px);border-radius:clamp(16px,1.6vw,20px);display:grid;place-items:center;transition:transform .15s}
 .login .lg-head .ava-c{width:clamp(54px,5.4vw,68px);height:clamp(54px,5.4vw,68px)}
-.login .lg-head .ava-c svg{width:clamp(34px,3.4vw,42px);height:clamp(34px,3.4vw,42px)}
+.login .lg-head .ava-c svg{width:clamp(34px,3.4vw,42px);height:clamp(34px,3.4vw,42px);margin:auto}
 .login .lg-pass.open .lg-head{color:var(--sage-d)}
 .login .lg-pass.open .lg-head .tilebox{background:linear-gradient(180deg,#e3ecdf,#cfdcca);box-shadow:0 0 0 3px rgba(92,122,90,.45),0 7px 16px rgba(70,85,65,.14)}
 .login .lg-pass.open .pname{font-weight:600}
@@ -51,7 +51,9 @@
 .login .key:active{transform:scale(.94);background:radial-gradient(circle at 50% 30%,#eef3ea,#d3dfcf 72%);color:var(--sage-d)}
 .login .key svg{width:26px;height:26px}
 .login .key.fn{background:none;box-shadow:none;color:var(--ink2)}
-.login .lg-pin-hint{margin:0;font-size:12px;color:var(--muted)}
+/* демо-доступ: вторичная строка под полосой профилей */
+.login .lg-demo{margin:0;font-size:12px;color:var(--muted);text-align:center}
+.login .lg-demo b{font-weight:600;color:var(--ink2)}
 .login .lg-foot{position:absolute;left:max(16px,calc(var(--sal) + 14px));bottom:max(12px,calc(var(--sab) + 8px));font-size:13px;min-height:40px}
 .shake{animation:shake .42s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
@@ -81,7 +83,6 @@
   .login .lg-pass.open .lg-head .ava-c{width:clamp(60px,16vw,72px);height:clamp(60px,16vw,72px)}
   .login .lg-pass.open .lg-head .ava-c svg{width:clamp(38px,10vw,46px);height:clamp(38px,10vw,46px)}
   .login .lg-pass.open .lg-pin{gap:clamp(14px,2.6vh,22px)}
-  .login .lg-pin-hint{font-size:12px}
   .login .lg-foot{position:static;margin-top:4px;align-self:center}
 }
 /* короткие экраны: сжимаем отступы, прокрутка остаётся */

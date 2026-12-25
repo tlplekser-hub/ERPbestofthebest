@@ -33,9 +33,9 @@ document.addEventListener('keydown', e=>{
     if (t.id==='cashIn'){ e.preventDefault(); A.cashOk(); return; }
     if (t.id==='factIn'){ e.preventDefault(); A.openShiftFact(); return; }
   }
-  if (S.screen==='login' && !ui.modal && !(e.target.tagName==='INPUT')){
+  /* PIN-клавиатура работает только после выбора профиля */
+  if (S.screen==='login' && ui.pinUser && !ui.modal && !(e.target.tagName==='INPUT')){
     if (/^\d$/.test(e.key)) A.key({dataset:{k:e.key}});
     else if (e.key==='Backspace') A.del();
   }
 });
-

@@ -2,11 +2,12 @@
 /* ---------- оплата ---------- */
 function vPay(){
   const p = S.pay;
-  if (p.done) return `<div class="screen pay"><section class="glass pay-main">${vTopbar('pay')}<div class="pay-scroll">${vPaid(p.done)}</div></section></div>`;
+  if (p.done) return `<div class="screen posx"><div class="pp-bg" aria-hidden="true">${KX_SPOTS}</div><div class="pp-frame kx-frame">${vKxTop('pay')}<div class="pp-eyebrow kx-eyebrow">ОПЛАТА · ПРИНЯТА</div><section class="kx-panel"><div class="pay-scroll">${vPaid(p.done)}</div></section></div></div>`;
   const groups = cartGroups(), total = cartTotal();
-  return `<div class="screen pay"><section class="glass pay-main">
-    ${vTopbar('pay')}
-    <div class="pay-scroll"><div class="pay-grid">
+  return `<div class="screen posx"><div class="pp-bg" aria-hidden="true">${KX_SPOTS}</div><div class="pp-frame kx-frame">
+    ${vKxTop('pay')}
+    <div class="pp-eyebrow kx-eyebrow">ОПЛАТА · ЗАКАЗ № ${S.orderNo}</div>
+    <section class="kx-panel"><div class="pay-scroll"><div class="pay-grid">
       <div class="pay-left">
         <div style="align-self:flex-start"><button class="back raise" data-a="goPos">${I.left}<span>К заказу</span></button></div>
         <div class="methods3" role="group" aria-label="Способ оплаты">
@@ -25,8 +26,7 @@ function vPay(){
         <div class="sum-l">Сумма</div>
         <div class="sum-big">${rubWords(total)}</div>
       </aside>
-    </div></div>
-  </section></div>`;
+    </div></div></section></div></div>`;
 }
 function vPaid(x){
   const rcText = x.receipt==='paper' ? 'Чек напечатан' : x.receipt==='email' ? `Электронный чек отправлен: ${esc(x.contact)}` : 'Чек не печатался';

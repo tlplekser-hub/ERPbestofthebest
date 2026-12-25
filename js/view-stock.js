@@ -16,7 +16,10 @@ function vStock(){
   else if (step==='items'){ back=['toReq','Реквизиты']; title=docTitle(d); plus='newItemDev'; content=vItems(d); }
   else { back=['toItems','Товары']; title='Товарный документ'; plus='toItems'; content=vDoc(d,false); }
   const menu = `<nav class="stock-menu side-btns ${v==='home'?'':'d-only'}" aria-label="Склад">${STOCK_MENU.map(([id,n])=>`<button class="side-btn raise ${id==='supply'&&v!=='home'?'on':''}" data-a="${id==='supply'?'stockArchive':'dev'}" data-label="${n}">${n}</button>`).join('')}</nav>`;
-  return `<div class="screen stock"><section class="glass panel">
+  return `<div class="screen posx"><div class="pp-bg" aria-hidden="true">${KX_SPOTS}</div><div class="pp-frame kx-frame">
+    ${vKxTop('stock')}
+    <div class="pp-eyebrow kx-eyebrow">СКЛАД · ${esc(title).toUpperCase()}</div>
+    <section class="kx-panel kx-pad">
     <div class="panel-head">
       <button class="back raise" data-a="${back[0]}">${I.left}<span>${back[1]}</span></button>
       <div class="ph-title">${esc(title)}</div>
@@ -26,7 +29,7 @@ function vStock(){
       </div>
     </div>
     <div class="stock-grid ${full?'full':''}">${full?'':menu}<div class="stock-content" data-keep="stock-${v}-${step||''}">${content}</div></div>
-  </section></div>`;
+    </section></div></div>`;
 }
 function vArchive(){
   const d = S.draft;
@@ -132,4 +135,3 @@ function vDoc(d, ro){
     <div class="doc-foot"><div class="doc-total">Итого: <b data-b="dtotal">${rub(c.total)}</b></div>${ro?`<button class="btn ghost" data-a="stockArchive">К архиву</button>`:`<button class="btn primary big" data-a="saveDoc">сохранить</button>`}</div>
   </div>`;
 }
-

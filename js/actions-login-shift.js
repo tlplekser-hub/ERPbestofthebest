@@ -1,7 +1,8 @@
 'use strict';
 Object.assign(A, {
   /* вход */
-  pickUser(el){ ui.pinUser=el.dataset.id; ui.pin=''; ui.pinMsg=''; ui.pinErr=false; render(); },
+  pickUser(el){ ui.pinUser=el.dataset.id; ui.pin=''; ui.pinMsg=''; ui.pinErr=false; ui.passIn=true; render(); setTimeout(()=>{ui.passIn=false},600); },
+  demoInfo(){ ui.demoHint=!ui.demoHint; render(); },
   key(el){
     if (!ui.pinUser){ ui.pinMsg='Сначала выберите профиль'; ui.pinErr=true; ui.shake=true; render(); return; }
     if (ui.pin.length>=4) return;
@@ -22,7 +23,7 @@ Object.assign(A, {
   goPos(){ go('pos'); },
   goShift(){ if (S.screen==='pay' && S.pay && S.pay.done) S.pay=null; go('shift'); },
   goStock(){ if (S.screen==='pay' && S.pay && S.pay.done) S.pay=null; S.stockView='home'; go('stock'); },
-  sheet(){ ui.sheet=!ui.sheet; document.querySelector('.pos')?.classList.toggle('sheet-open', ui.sheet); },
+  sheet(){ ui.sheet=!ui.sheet; document.querySelector('.posx')?.classList.toggle('sheet-open', ui.sheet); },
   /* смена */
   openShiftAsk(){ ui.modal={type:'cashCheck'}; renderModal(); },
   cashMismatch(){ ui.modal={type:'cashCheck', mode:'mismatch', raw:''}; renderModal(); setTimeout(()=>document.getElementById('factIn')?.focus(),50); },
@@ -44,4 +45,3 @@ function openShift(fact){
   for (const s of DEMO_SALES){ sh.sales[s.m]+=s.t; if (s.m==='cash') sh.cash+=s.t; sh.checks.push({no:s.no, method:s.m, total:s.t, demo:true, at:Date.now()}); }
   ui.modal=null; save(); render(); toast('Смена открыта');
 }
-

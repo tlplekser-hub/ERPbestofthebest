@@ -37,20 +37,34 @@ function tick(){
 }
 setInterval(tick, 10000);
 
-/* ---------- экран входа ---------- */
+/* ---------- экран входа «Пропуск» ----------
+   Полоса профилей на всю ширину. Выбранный профиль раскрывается:
+   внутри его карточки появляется PIN. Клавиатуры до выбора профиля нет. */
 function vLogin(){
+  const cur = USERS.find(u=>u.id===ui.pinUser);
   const dots = [0,1,2,3].map(i=>`<i class="${i<ui.pin.length?'f':''}"></i>`).join('');
   const keys = ['1','2','3','4','5','6','7','8','9'].map(k=>`<button class="key" data-a="key" data-k="${k}" aria-label="${k}">${k}</button>`).join('')
     + `<span></span><button class="key" data-a="key" data-k="0" aria-label="0">0</button><button class="key fn" data-a="del" aria-label="Стереть">${I.backspace}</button>`;
-  return `<div class="screen login"><main class="glass login-card">
-    <div class="clock"><div class="time" data-t="time"></div><div class="date" data-t="date"></div><div class="wd" data-t="wd"></div></div>
-    <div class="profiles" role="radiogroup" aria-label="Профиль">${USERS.map(u=>`<button class="profile ${ui.pinUser===u.id?'sel':''}" role="radio" aria-checked="${ui.pinUser===u.id}" data-a="pickUser" data-id="${u.id}"><span class="tilebox raise"><span class="ava-c">${AVATARS[u.av]}</span></span><span class="pname">${u.name}</span></button>`).join('')}</div>
-    <div class="dots ${ui.shake?'shake':''}" aria-label="Введено цифр: ${ui.pin.length} из 4">${dots}</div>
-    <div class="pin-msg ${ui.pinErr?'err':''}" role="alert">${esc(ui.pinMsg || (ui.pinUser?'Введите PIN':'Выберите профиль'))}</div>
-    <div class="pad">${keys}</div>
-    <div class="hint">Демо-PIN для всех: <b>1111</b></div>
-    <div class="login-links"><button class="link" data-a="dev" data-label="Восстановление пароля">забыли пароль? ↗</button><button class="link" data-a="askReset">Сбросить демо</button></div>
-  </main></div>`;
+  const pin = cur ? `<div class="lg-pin">
+      <div class="dots ${ui.shake?'shake':''}" aria-label="Введено цифр: ${ui.pin.length} из 4">${dots}</div>
+      <div class="pad">${keys}</div>
+      <p class="lg-pin-hint">Демо-PIN: 1111</p>
+    </div>` : '';
+  const passes = USERS.map(u=>{
+    const on = ui.pinUser===u.id;
+    return `<div class="lg-pass glass ${on?'open':''}">
+      <button class="lg-head" role="radio" aria-checked="${on}" data-a="pickUser" data-id="${u.id}"><span class="tilebox raise"><span class="ava-c">${AVATARS[u.av]}</span></span><span class="pname">${u.name}</span></button>
+      ${on ? pin : ''}
+    </div>`;
+  }).join('');
+  return `<div class="screen login">
+    <div class="lg-clock"><div class="time" data-t="time"></div><div class="date" data-t="date"></div><div class="wd" data-t="wd"></div></div>
+    <main class="lg-stage">
+      <p class="pin-msg ${ui.pinErr?'err':''}" role="alert">${esc(ui.pinMsg || (cur?'Введите PIN':'Выберите профиль'))}</p>
+      <div class="lg-passes" role="radiogroup" aria-label="Профиль">${passes}</div>
+    </main>
+    <button class="link lg-foot" data-a="askReset">Сбросить демо</button>
+  </div>`;
 }
 
 /* ---------- верхняя панель ---------- */
@@ -68,4 +82,3 @@ function vTopbar(active){
     </nav>
   </header>`;
 }
-

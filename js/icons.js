@@ -36,10 +36,11 @@ const I = {
   backspace: sv('<path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/>'),
   phone: sv('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>')
 };
+/* viewBox 4 5 32 32: рисунок аватара (x 8–32, y 8–34) центрирован в квадрате */
 const AVATARS = {
-  m1: sv('<circle cx="20" cy="16" r="6.5"/><path d="M13.6 15.2c.4-4.6 3.6-7 6.4-7s6 2.4 6.4 7c-2-1.6-4-2.6-6.4-2.8-2.4.2-4.4 1.2-6.4 2.8z"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','0 0 40 40'),
-  f:  sv('<circle cx="20" cy="16" r="6.5"/><path d="M13 23c-1.2-3.2-1.6-7.4 0-10.4 1.5-3 4-4.6 7-4.6s5.5 1.6 7 4.6c1.6 3 1.2 7.2 0 10.4"/><path d="M14 13.6c3 0 5-1.6 6-3.6 1 2 3 3.6 6 3.6"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','0 0 40 40'),
-  m2: sv('<circle cx="20" cy="16" r="6.5"/><path d="M13.6 14.6c1-3.6 3.5-5.2 6.4-5.2s5.4 1.6 6.4 5.2"/><path d="M12.8 16.6h.8M26.4 16.6h.8"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','0 0 40 40')
+  m1: sv('<circle cx="20" cy="16" r="6.5"/><path d="M13.6 15.2c.4-4.6 3.6-7 6.4-7s6 2.4 6.4 7c-2-1.6-4-2.6-6.4-2.8-2.4.2-4.4 1.2-6.4 2.8z"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','4 5 32 32'),
+  f:  sv('<circle cx="20" cy="16" r="6.5"/><path d="M13 23c-1.2-3.2-1.6-7.4 0-10.4 1.5-3 4-4.6 7-4.6s5.5 1.6 7 4.6c1.6 3 1.2 7.2 0 10.4"/><path d="M14 13.6c3 0 5-1.6 6-3.6 1 2 3 3.6 6 3.6"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','4 5 32 32'),
+  m2: sv('<circle cx="20" cy="16" r="6.5"/><path d="M13.6 14.6c1-3.6 3.5-5.2 6.4-5.2s5.4 1.6 6.4 5.2"/><path d="M12.8 16.6h.8M26.4 16.6h.8"/><path d="M8 34c1.5-6 6-9 12-9s10.5 3 12 9"/>','4 5 32 32')
 };
 const IMG_W = (b)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="64" rx="50" ry="48" fill="#eef1ea" stroke="#d1d8cd" stroke-width="2"/>${b}</svg>`;
 const IMGS = {
@@ -52,4 +53,3 @@ const IMGS = {
 const CUP = `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="64" rx="50" ry="48" fill="#eef1ea" stroke="#d1d8cd" stroke-width="2"/><path d="M93 50c12 0 14 20 0 20" fill="none" stroke="#d1d8cd" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="36" fill="#fff" stroke="#d1d8cd" stroke-width="2"/><circle cx="60" cy="60" r="29" fill="#c49c74"/><circle cx="60" cy="60" r="22" fill="#ead8c1"/><path d="M60 71c-9-6-12.5-10.2-12.5-14.2a6.2 6.2 0 0 1 12.5-1.6 6.2 6.2 0 0 1 12.5 1.6c0 4-3.5 8.2-12.5 14.2z" fill="#fff8ee"/></svg>`;
 IMGS.cup = CUP;
 const imgOf = p => IMGS[p.img] || CUP;
-

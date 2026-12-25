@@ -1,7 +1,7 @@
 'use strict';
 Object.assign(A, {
   /* вход */
-  pickUser(el){ ui.pinUser=el.dataset.id; ui.pin=''; ui.pinMsg=''; ui.pinErr=false; render(); },
+  pickUser(el){ ui.pinUser=el.dataset.id; ui.pin=''; ui.pinMsg=''; ui.pinErr=false; ui.passIn=true; render(); setTimeout(()=>{ui.passIn=false},600); },
   demoInfo(){ ui.demoHint=!ui.demoHint; render(); },
   key(el){
     if (!ui.pinUser){ ui.pinMsg='Сначала выберите профиль'; ui.pinErr=true; ui.shake=true; render(); return; }

@@ -2,6 +2,7 @@
 Object.assign(A, {
   /* вход */
   pickUser(el){ ui.pinUser=el.dataset.id; ui.pin=''; ui.pinMsg=''; ui.pinErr=false; render(); },
+  demoInfo(){ ui.demoHint=!ui.demoHint; render(); },
   key(el){
     if (!ui.pinUser){ ui.pinMsg='Сначала выберите профиль'; ui.pinErr=true; ui.shake=true; render(); return; }
     if (ui.pin.length>=4) return;
@@ -44,4 +45,3 @@ function openShift(fact){
   for (const s of DEMO_SALES){ sh.sales[s.m]+=s.t; if (s.m==='cash') sh.cash+=s.t; sh.checks.push({no:s.no, method:s.m, total:s.t, demo:true, at:Date.now()}); }
   ui.modal=null; save(); render(); toast('Смена открыта');
 }
-

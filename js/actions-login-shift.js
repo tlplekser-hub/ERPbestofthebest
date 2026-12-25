@@ -23,7 +23,7 @@ Object.assign(A, {
   goPos(){ go('pos'); },
   goShift(){ if (S.screen==='pay' && S.pay && S.pay.done) S.pay=null; go('shift'); },
   goStock(){ if (S.screen==='pay' && S.pay && S.pay.done) S.pay=null; S.stockView='home'; go('stock'); },
-  sheet(){ ui.sheet=!ui.sheet; document.querySelector('.pos')?.classList.toggle('sheet-open', ui.sheet); },
+  sheet(){ ui.sheet=!ui.sheet; document.querySelector('.posx')?.classList.toggle('sheet-open', ui.sheet); },
   /* смена */
   openShiftAsk(){ ui.modal={type:'cashCheck'}; renderModal(); },
   cashMismatch(){ ui.modal={type:'cashCheck', mode:'mismatch', raw:''}; renderModal(); setTimeout(()=>document.getElementById('factIn')?.focus(),50); },

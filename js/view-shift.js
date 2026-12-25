@@ -36,8 +36,11 @@ function vShift(){
       ${vSwipe('закрыть смену','closeShiftDev',true)}
       <button class="btn primary" data-a="goPos">${I.home}Вернуться на главную</button>`;
   }
-  return `<div class="screen shift"><section class="glass panel">
-    <div class="panel-head"><button class="back raise" data-a="goPos">${I.left}<span>Главная</span></button><div class="ph-title">Смена</div><div class="ph-act"></div></div>
-    <div class="shift-grid"><div class="side-btns">${side}</div><div class="shift-main">${main}</div></div>
-  </section></div>`;
+  return `<div class="screen posx"><div class="pp-bg" aria-hidden="true">${KX_SPOTS}</div><div class="pp-frame kx-frame">
+    ${vKxTop('shift')}
+    <div class="pp-eyebrow kx-eyebrow">СМЕНА${sh.open?' · ОТКРЫТА':' · НЕ ОТКРЫТА'}</div>
+    <section class="kx-panel kx-pad">
+      <div class="panel-head"><button class="back raise" data-a="goPos">${I.left}<span>Главная</span></button><div class="ph-title">Смена</div><div class="ph-act"></div></div>
+      <div class="shift-grid"><div class="side-btns">${side}</div><div class="shift-main">${main}</div></div>
+    </section></div></div>`;
 }
